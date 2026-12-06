@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 
 const statusDot: Record<ProductStatus, string> = {
   live: "bg-white",
+  "open-source": "bg-white rounded-[1px]",
   "in-development": "bg-white/60",
   venture: "border border-white",
   experiment: "border border-dashed border-white",

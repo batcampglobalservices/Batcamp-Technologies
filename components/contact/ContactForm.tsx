@@ -3,7 +3,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
-import { contactSchema, enquiryTypes, type ContactField, type EnquiryType } from "@/lib/contact";
+import {
+  contactSchema,
+  enquiryTypes,
+  partnershipKinds,
+  timelines,
+  type ContactField,
+  type EnquiryType,
+} from "@/lib/contact";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
@@ -19,10 +26,12 @@ export function ContactForm({
   initialType = "project",
   initialMessage = "",
   fallbackEmail,
+  product,
 }: {
   initialType?: EnquiryType;
   initialMessage?: string;
   fallbackEmail?: string;
+  product?: string;
 }) {
   const [type, setType] = useState<EnquiryType>(initialType);
   const [errors, setErrors] = useState<Errors>({});
@@ -34,7 +43,12 @@ export function ContactForm({
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    const parsed = contactSchema.safeParse({ ...data, type });
+    let sourcePath = "";
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.origin === window.location.origin) sourcePath = ref.pathname;
+    } catch {}
+    const parsed = contactSchema.safeParse({ ...data, type, product: product ?? "", sourcePath });
 
     if (!parsed.success) {
       const next: Errors = {};
@@ -114,7 +128,7 @@ export function ContactForm({
               <Check aria-hidden className="size-6" strokeWidth={1.5} />
             </span>
             <div>
-              <h2 className="display text-[clamp(2.4rem,5vw,4rem)]">
+              <h2 className="display text-[clamp(2.04rem,3.7vw,2.88rem)]">
                 Thank you. <em className="serif text-muted">Message received.</em>
               </h2>
               <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">
@@ -187,12 +201,62 @@ export function ContactForm({
               <Field name="email" label="Email address" type="email" autoComplete="email" error={errors.email} required />
               <Field
                 name="company"
-                label="Company"
-                optional
+                label={type === "partnership" ? "Organisation" : "Company"}
+                optional={type !== "business"}
+                required={type === "business"}
                 autoComplete="organization"
                 error={errors.company}
-                className="sm:col-span-2"
               />
+              <Field name="phone" label="Phone" type="tel" optional autoComplete="tel" error={errors.phone} />
+
+              {/* Type-specific questions */}
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={type}
+                  className="grid gap-x-8 gap-y-10 sm:col-span-2 sm:grid-cols-2"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.45, ease: ease.out }}
+                >
+                  {type === "project" && (
+                    <>
+                      <Field
+                        name="budget"
+                        label="Budget"
+                        optional
+                        placeholder="e.g. ₦2m, $10k, or not sure yet"
+                        error={errors.budget}
+                      />
+                      <Choice name="timeline" label="Timeline" options={timelines} error={errors.timeline} />
+                    </>
+                  )}
+                  {type === "partnership" && (
+                    <>
+                      <Choice
+                        name="partnershipKind"
+                        label="Kind of partnership"
+                        options={partnershipKinds}
+                        error={errors.partnershipKind}
+                        required
+                        className="sm:col-span-2"
+                      />
+                      <Field
+                        name="website"
+                        label="Website"
+                        optional
+                        type="url"
+                        placeholder="example.com"
+                        error={errors.website}
+                        className="sm:col-span-2"
+                      />
+                    </>
+                  )}
+                  {type === "business" && (
+                    <Field name="role" label="Your role" optional autoComplete="organization-title" error={errors.role} />
+                  )}
+                </motion.div>
+              </AnimatePresence>
               <Field
                 name="message"
                 label="Message"
@@ -208,7 +272,7 @@ export function ContactForm({
             <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
               <label>
                 Website
-                <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+                <input type="text" name="hp" tabIndex={-1} autoComplete="off" />
               </label>
             </div>
 
@@ -272,10 +336,12 @@ function Field({
   optional,
   autoComplete,
   defaultValue,
+  placeholder,
   className,
 }: {
   name: ContactField;
   label: string;
+  placeholder?: string;
   type?: string;
   multiline?: boolean;
   error?: string;
@@ -298,6 +364,7 @@ function Field({
     required,
     autoComplete,
     defaultValue,
+    placeholder,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : undefined,
   } as const;
@@ -312,7 +379,12 @@ function Field({
         {optional && <span className="normal-case tracking-normal text-white/30">Optional</span>}
       </label>
       {multiline ? (
-        <textarea {...shared} rows={5} className={cn(input, "mt-3 resize-y")} placeholder="Tell us about your idea, timeline, and goals." />
+        <textarea
+          {...shared}
+          rows={5}
+          className={cn(input, "mt-3 resize-y")}
+          placeholder={placeholder ?? "Tell us about your idea, timeline, and goals."}
+        />
       ) : (
         <input {...shared} type={type} className={cn(input, "mt-3")} />
       )}
@@ -331,5 +403,51 @@ function Field({
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function Choice({
+  name,
+  label,
+  options,
+  error,
+  required,
+  className,
+}: {
+  name: ContactField;
+  label: string;
+  options: readonly string[];
+  error?: string;
+  required?: boolean;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <fieldset className={className} aria-describedby={error ? `${id}-error` : undefined}>
+      <legend className="eyebrow flex w-full items-center justify-between text-muted">
+        <span>
+          {label}
+          {required && <span aria-hidden> *</span>}
+        </span>
+        {!required && <span className="normal-case tracking-normal text-white/30">Optional</span>}
+      </legend>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label
+            key={o}
+            className="cursor-pointer rounded-full border border-line-strong px-4 py-2 text-[14px] text-white/75 transition-colors duration-300 hover:border-white/60 hover:text-white has-[:checked]:border-white has-[:checked]:bg-white has-[:checked]:text-black has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white"
+          >
+            <input type="radio" name={name} value={o} className="sr-only" />
+            {o}
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${id}-error`} className="mt-2 flex items-center gap-2 text-[13px] text-white">
+          <span className="inline-block size-1 rounded-full bg-white" aria-hidden />
+          {error}
+        </p>
+      )}
+    </fieldset>
   );
 }

@@ -53,7 +53,7 @@ export default function SolutionsPage() {
               <Reveal y={20} amount={0.3} className="grid gap-6 py-12 md:grid-cols-12 md:py-16">
                 <span className="eyebrow text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                 <div className="md:col-span-5">
-                  <h3 className="display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.02] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-2">{c.title}</h3>
+                  <h3 className="display text-[clamp(1.53rem,2.22vw,1.87rem)] leading-[1.02] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-2">{c.title}</h3>
                   <p className="mt-4 text-[16px] text-white/80">{c.summary}</p>
                 </div>
                 <div className="md:col-span-5 md:col-start-8">
@@ -76,7 +76,7 @@ export default function SolutionsPage() {
       <section aria-labelledby="process-title" className="border-t border-line bg-surface">
         <div className="container-x py-24 md:py-36">
           <MaskLines
-            className="display text-[clamp(2.2rem,5vw,4.6rem)]"
+            className="display text-[clamp(1.87rem,3.7vw,3.31rem)]"
             lines={[
               <span key="a" id="process-title">How an engagement</span>,
               <span key="b" className="text-muted">
@@ -107,7 +107,7 @@ export default function SolutionsPage() {
               Why work with Batcamp
             </h2>
             <MaskLines
-              className="display mt-10 text-[clamp(2.2rem,4.6vw,4.2rem)]"
+              className="display mt-10 text-[clamp(1.87rem,3.4vw,3.02rem)]"
               lines={[
                 <span key="a">Product builders,</span>,
                 <span key="b">
@@ -144,7 +144,7 @@ export default function SolutionsPage() {
       <section aria-labelledby="enquiry-title" className="bg-white text-black">
         <div className="container-x flex flex-col items-start justify-between gap-10 py-20 md:flex-row md:items-end md:py-28">
           <MaskLines
-            className="display text-[clamp(2.4rem,6vw,5.6rem)]"
+            className="display text-[clamp(2.04rem,4.44vw,4.03rem)]"
             lines={[
               <span key="a" id="enquiry-title">Have a project</span>,
               <span key="b">

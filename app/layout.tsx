@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { CursorFollower, ScrollProgress } from "@/components/motion/Interactive";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -74,13 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <MotionProvider>
-          <ScrollProgress />
-          <Header />
-          {children}
-          <Footer />
-          <CursorFollower />
-        </MotionProvider>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

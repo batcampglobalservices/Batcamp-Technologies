@@ -236,7 +236,7 @@ export function Hero() {
             id="hero-title"
             delay={0.45}
             stagger={0.035}
-            className="display text-[clamp(3.7rem,13vw,13.5rem)] leading-[0.86] tracking-[-0.055em]"
+            className="display text-[14.2vw] leading-[0.86] tracking-[-0.055em] lg:text-[clamp(3.15rem,9.62vw,9.72rem)]"
             lines={[
               [{ text: "Technology" }],
               [{ text: "at its " }, { text: "greatest.", className: "serif tracking-[-0.03em]" }],

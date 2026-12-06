@@ -34,7 +34,7 @@ export function SectionHeader({
       <div className="md:col-span-9">
         <MaskLines
           lines={title}
-          className="display text-[clamp(2.5rem,6vw,5.5rem)]"
+          className="display text-[clamp(2.12rem,4.44vw,3.96rem)]"
         />
         {(intro || aside) && (
           <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

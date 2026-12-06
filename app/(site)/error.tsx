@@ -11,7 +11,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <section className="container-x flex min-h-[80svh] flex-col justify-center pb-20 pt-32">
       <p className="eyebrow text-muted">Something went wrong</p>
-      <h1 className="display mt-6 text-[clamp(2.6rem,7vw,6rem)]">
+      <h1 className="display mt-6 text-[clamp(2.21rem,5.18vw,4.32rem)]">
         We hit an <em className="serif text-muted">unexpected error.</em>
       </h1>
       <p className="mt-6 max-w-md text-[17px] leading-relaxed text-muted">

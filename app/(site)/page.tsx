@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { ProductReel } from "@/components/sections/ProductReel";
 import {
   Intro,
   Directions,
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Directions />
       <Interlude />
       <ProductsShowcase />
+      <ProductReel />
       <EngineeringShowcase />
       <Philosophy />
       <SelectedWork />

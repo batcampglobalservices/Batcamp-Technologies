@@ -37,7 +37,7 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn("inline-flex items-center gap-3", className)}>
       <LogoMark className="h-[18px] w-auto" />
       <span className="text-[15px] font-medium tracking-[-0.02em]">
-        Batcamp<span className="text-muted"> Technologies</span>
+        Batcamp<span className="text-muted md:max-lg:hidden"> Technologies</span>
       </span>
     </span>
   );

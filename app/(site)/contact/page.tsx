@@ -67,7 +67,7 @@ export default async function ContactPage({
 
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={0.1}>
-              <ContactForm key={`${initialType}-${product?.slug ?? ""}`} initialType={initialType} initialMessage={initialMessage} fallbackEmail={site.email} />
+              <ContactForm key={`${initialType}-${product?.slug ?? ""}`} initialType={initialType} initialMessage={initialMessage} fallbackEmail={site.email} product={product?.slug} />
             </Reveal>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { ProductArt, Wordmark } from "@/components/products/ProductArt";
 import { StatusBadge } from "@/components/products/StatusBadge";
 import { Reveal } from "@/components/motion/Reveal";
 import { ClipReveal } from "@/components/motion/Interactive";
+import { DeviceStage } from "@/components/products/DeviceStage";
 import { ButtonLink } from "@/components/ui/Button";
 
 type Params = { slug: string };
@@ -58,8 +59,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <Reveal>
               <p className="eyebrow text-muted">
                 {String(index + 1).padStart(2, "0")} — {product.category}
+                {product.formerly && <span className="text-white/40"> · Formerly {product.formerly}</span>}
               </p>
-              <h1 className="mt-6 text-[clamp(4rem,12vw,11rem)] leading-[0.85]">
+              <h1 className="mt-6 text-[clamp(3.4rem,8.88vw,7.92rem)] leading-[0.85]">
                 <Wordmark product={product} />
               </h1>
             </Reveal>
@@ -71,15 +73,19 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
-      <ClipReveal className="aspect-[16/10] w-full md:aspect-[21/9]">
-        <ProductArt product={product} showMeta={false} className="h-full w-full" />
-      </ClipReveal>
+      {product.images ? (
+        <DeviceStage product={{ ...product, images: product.images }} />
+      ) : (
+        <ClipReveal className="aspect-[16/10] w-full md:aspect-[21/9]">
+          <ProductArt product={product} showMeta={false} className="h-full w-full" />
+        </ClipReveal>
+      )}
 
       <section className="container-x py-24 md:py-36">
         <div className="grid gap-14 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <Reveal>
-              <p className="display text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.08] tracking-[-0.035em]">
+              <p className="display text-[clamp(1.53rem,2.52vw,2.16rem)] leading-[1.08] tracking-[-0.035em]">
                 {product.tagline}
               </p>
             </Reveal>
@@ -125,7 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         <Link href={`/products/${next.slug}`} className="group container-x flex items-center justify-between gap-6 py-14 md:py-20">
           <span>
             <span className="eyebrow text-muted">Next product</span>
-            <span className="mt-4 block text-[clamp(2.6rem,7vw,6rem)] leading-none transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
+            <span className="mt-4 block text-[clamp(2.21rem,5.18vw,4.32rem)] leading-none transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
               <Wordmark product={next} />
             </span>
           </span>

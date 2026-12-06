@@ -6,6 +6,7 @@ import { MaskLines } from "@/components/motion/MaskText";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { ProductIndex } from "@/components/products/ProductIndex";
+import { ProductCarousel } from "@/components/products/ProductCarousel";
 import { ProductArt } from "@/components/products/ProductArt";
 import { VelocityMarquee } from "@/components/motion/Marquee";
 import { ClipReveal, Magnetic, Spotlight } from "@/components/motion/Interactive";
@@ -26,7 +27,7 @@ export function Intro() {
         </div>
         <div className="md:col-span-9">
           <ScrollText
-            className="display text-[clamp(1.9rem,4.2vw,3.9rem)] leading-[1.06] tracking-[-0.035em]"
+            className="display text-[clamp(1.61rem,3.11vw,2.81rem)] leading-[1.06] tracking-[-0.035em]"
             text="Batcamp is a technology company. We build, own, and operate our own products — and we engineer software for businesses that need technology done properly. Two disciplines, held to one standard."
           />
           <div className="mt-16 grid gap-8 sm:grid-cols-2 md:mt-20">
@@ -98,7 +99,7 @@ export function Directions() {
               />
               <Reveal delay={i * 0.1}>
                 <div className="flex items-start justify-between">
-                  <span className="display inline-block origin-bottom-left text-[5rem] leading-none text-white/10 transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:text-white md:text-[7rem]">
+                  <span className="display inline-block origin-bottom-left text-[3.6rem] leading-none text-white/10 transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:text-white md:text-[5rem]">
                     {d.index}
                   </span>
                   <span className="flex size-11 items-center justify-center rounded-full border border-line-strong transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
@@ -107,7 +108,7 @@ export function Directions() {
                 </div>
               </Reveal>
               <Reveal delay={0.1 + i * 0.1}>
-                <h3 className="display text-[clamp(2rem,3.4vw,3rem)]">{d.title}</h3>
+                <h3 className="display text-[clamp(1.7rem,2.52vw,2.16rem)]">{d.title}</h3>
                 <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">{d.body}</p>
                 <ul className="mt-8 flex flex-col border-t border-line">
                   {d.points.map((p) => (
@@ -143,8 +144,11 @@ export function ProductsShowcase() {
         intro="A growing portfolio of Batcamp products — some live, some in development, some still experiments. Each is labelled honestly."
         aside={<ArrowLink href="/products">All products</ArrowLink>}
       />
-      <div className="mt-16 md:mt-24">
-        <ProductIndex items={products} />
+      <div className="mt-14 md:mt-20 lg:mt-24">
+        <ProductCarousel items={products} className="lg:hidden" />
+        <div className="hidden lg:block">
+          <ProductIndex items={products} />
+        </div>
       </div>
     </section>
   );
@@ -245,7 +249,7 @@ export function Philosophy() {
         </div>
 
         <MaskLines
-          className="display mt-14 max-w-[16ch] text-[clamp(2.6rem,7.2vw,7rem)] leading-[0.95]"
+          className="display mt-14 max-w-[16ch] text-[clamp(2.21rem,5.33vw,5.04rem)] leading-[0.95]"
           lines={[
             <span key="a" id="philosophy-title">Built for decades,</span>,
             <span key="b" className="text-muted">
@@ -287,18 +291,18 @@ export function Philosophy() {
 const work = [
   {
     slug: "nubra",
-    title: "Trust at marketplace scale",
-    body: "Matching, verification, and booking flows for a two-sided local services marketplace.",
+    title: "Trust built into every booking",
+    body: "Held deposits, two-sided completion and QR check-in for a local services marketplace.",
   },
   {
     slug: "batly",
-    title: "Context that persists",
-    body: "Research into persistent personal context, connected services, and a personal Life Graph.",
+    title: "Conversation that feels like a call",
+    body: "Real-time voice AI with barge-in, private memory, and tools that act only with permission.",
   },
   {
     slug: "kaizen",
-    title: "Operations for learning",
-    body: "A single system for cohorts, curricula, learners, and the work of running programmes.",
+    title: "Events without the busywork",
+    body: "Registration, tickets, agendas and check-in in one workspace for organisers.",
   },
 ];
 
@@ -359,7 +363,7 @@ export function ContactCTA() {
           <span>Work with us</span>
         </div>
         <MaskLines
-          className="display mt-14 text-[clamp(3rem,10vw,10rem)] leading-[0.88] tracking-[-0.055em]"
+          className="display mt-14 text-[clamp(2.55rem,7.4vw,7.2rem)] leading-[0.88] tracking-[-0.055em]"
           lines={[
             <span key="a" id="cta-title">Let&rsquo;s build</span>,
             <span key="b">
@@ -415,8 +419,8 @@ export function Interlude() {
             <span
               className={
                 i % 2
-                  ? "serif px-6 text-[clamp(3.2rem,9vw,8.5rem)] leading-none text-white/35 md:px-10"
-                  : "display px-6 text-[clamp(3.2rem,9vw,8.5rem)] leading-none md:px-10"
+                  ? "serif px-6 text-[clamp(2.72rem,6.66vw,6.12rem)] leading-none text-white/35 md:px-10"
+                  : "display px-6 text-[clamp(2.72rem,6.66vw,6.12rem)] leading-none md:px-10"
               }
             >
               {w}

@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The products Batcamp Technologies builds, owns, and operates — including Nubra, Batly, Kaizen, Borexis, and Azynto.",
+    "The products Batcamp Technologies builds, owns, and operates — including Nubra, Batly, Kaizen, Borexis, Batmeter, and LWBat.",
   alternates: { canonical: "/products" },
 };
 
@@ -29,7 +29,7 @@ export default function ProductsPage() {
         intro="Every product here is built by Batcamp. They sit at different stages — we label each one honestly, so you know exactly where it stands."
       >
         <Reveal delay={0.6} className="mt-16">
-          <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
             {(Object.keys(statusMeta) as ProductStatus[]).map((s) => (
               <div key={s} className="bg-black p-5">
                 <dt>
@@ -61,7 +61,7 @@ export default function ProductsPage() {
                     className={cn("md:col-span-4", flip ? "md:order-1 md:col-start-1" : "md:col-start-9")}
                   >
                     <p className="eyebrow text-muted">{p.category}</p>
-                    <h2 className="display mt-5 text-[clamp(2.4rem,4vw,3.6rem)]">{p.name}</h2>
+                    <h2 className="display mt-5 text-[clamp(2.04rem,2.96vw,2.59rem)]">{p.name}</h2>
                     <p className="mt-3 text-lg text-white/85">{p.tagline}</p>
                     <p className="mt-6 text-[16px] leading-relaxed text-muted">{p.summary}</p>
                     <ul className="mt-8 border-t border-line">

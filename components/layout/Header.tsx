@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/lib/site";
-import { Logo } from "@/components/ui/Logo";
+import { Logo, LOGO_PATHS, LOGO_VIEWBOX } from "@/components/ui/Logo";
+import { ArrowUpRight } from "lucide-react";
+import { products } from "@/lib/products";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
@@ -147,49 +149,115 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-40 flex flex-col bg-black pt-16 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-black pt-16 md:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.7, ease: ease.inOut }}
           >
-            <nav aria-label="Mobile" className="container-x flex flex-1 flex-col justify-between pb-10 pt-8">
+            {/* Drawn mark behind the menu */}
+            <svg
+              viewBox={LOGO_VIEWBOX}
+              aria-hidden
+              className="pointer-events-none absolute -right-[30%] bottom-[14%] -z-0 w-[120%] overflow-visible"
+            >
+              {LOGO_PATHS.map((d, i) => (
+                <motion.path
+                  key={i}
+                  d={d}
+                  fill="white"
+                  stroke="white"
+                  strokeWidth={1}
+                  vectorEffect="non-scaling-stroke"
+                  initial={{ pathLength: 0, fillOpacity: 0, strokeOpacity: 0.4 }}
+                  animate={{ pathLength: 1, fillOpacity: 0.03, strokeOpacity: 0.12 }}
+                  transition={{ pathLength: { duration: 1.8, ease: ease.inOut, delay: 0.3 + i * 0.15 }, default: { delay: 1.6, duration: 1 } }}
+                />
+              ))}
+            </svg>
+
+            <nav aria-label="Mobile" className="container-x relative flex flex-1 flex-col justify-between gap-10 overflow-y-auto pb-8 pt-6">
               <ul className="flex flex-col">
                 {nav.map((item, i) => {
                   const active = isActive(pathname, item.href);
                   return (
                     <li key={item.href} className="overflow-hidden border-b border-line">
                       <motion.div
-                        initial={{ y: "100%" }}
-                        animate={{ y: "0%" }}
+                        initial={{ y: "100%", rotate: 3 }}
+                        animate={{ y: "0%", rotate: 0 }}
                         exit={{ y: "100%" }}
-                        transition={{ duration: 0.7, ease: ease.out, delay: 0.15 + i * 0.05 }}
+                        transition={{ duration: 0.8, ease: ease.out, delay: 0.15 + i * 0.05 }}
+                        className="origin-bottom-left"
                       >
                         <Link
                           href={item.href}
                           aria-current={active ? "page" : undefined}
-                          className="flex items-baseline justify-between py-4"
+                          className="group flex items-center justify-between py-3"
                           autoFocus={i === 0}
                         >
-                          <span className={cn("display text-[2.6rem]", active ? "text-white" : "text-white/60")}>
-                            {item.label}
+                          <span className="flex items-baseline gap-4">
+                            <span className="eyebrow w-5 text-muted">0{i + 1}</span>
+                            <span
+                              className={cn(
+                                "text-[2.15rem] leading-none tracking-[-0.045em]",
+                                active ? "serif text-white" : "display text-white/55",
+                              )}
+                            >
+                              {item.label}
+                            </span>
                           </span>
-                          <span className="eyebrow text-muted">0{i + 1}</span>
+                          <ArrowUpRight
+                            aria-hidden
+                            strokeWidth={1.25}
+                            className={cn("size-6 transition-transform", active ? "rotate-45 text-white" : "text-white/40")}
+                          />
                         </Link>
                       </motion.div>
                     </li>
                   );
                 })}
               </ul>
-              <motion.p
-                className="eyebrow text-muted"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ delay: 0.5 }}
+                transition={{ duration: 0.8, ease: ease.out, delay: 0.5 }}
               >
-                {site.tagline}
-              </motion.p>
+                <p className="eyebrow text-muted">Our products</p>
+                <ul className="no-scrollbar -mx-[clamp(1.25rem,4vw,3rem)] mt-4 flex gap-3 overflow-x-auto px-[clamp(1.25rem,4vw,3rem)]">
+                  {products.map((p) => (
+                    <li key={p.slug} className="shrink-0">
+                      <Link
+                        href={`/products/${p.slug}`}
+                        className="flex h-11 items-center gap-2.5 rounded-full border border-line-strong bg-black/60 px-4 text-[14px] backdrop-blur-sm"
+                      >
+                        <span className={cn("size-1.5 rounded-full bg-white", p.status !== "live" && "bg-white/50")} aria-hidden />
+                        {p.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              <motion.div
+                className="flex flex-col gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8, ease: ease.out, delay: 0.6 }}
+              >
+                <Link
+                  href="/contact?type=project"
+                  className="flex h-14 items-center justify-between rounded-full bg-white pl-6 pr-2 text-[15px] font-medium text-black"
+                >
+                  Start a project
+                  <span className="flex size-10 items-center justify-center rounded-full bg-black text-white">
+                    <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+                  </span>
+                </Link>
+                <p className="serif text-center text-xl text-white/60">{site.tagline}</p>
+              </motion.div>
             </nav>
           </motion.div>
         )}

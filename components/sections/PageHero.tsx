@@ -91,7 +91,7 @@ export function PageHero({
           <CharLines
             delay={0.2}
             stagger={0.024}
-            className="display mt-10 text-[clamp(3rem,9vw,9rem)] leading-[0.9] tracking-[-0.055em]"
+            className="display mt-10 text-[clamp(2.55rem,6.66vw,6.48rem)] leading-[0.9] tracking-[-0.055em]"
             lines={title}
           />
         </motion.div>

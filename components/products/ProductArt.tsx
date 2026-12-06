@@ -1,5 +1,6 @@
 import type { Product, WordmarkStyle } from "@/lib/products";
 import { ProductMotif } from "./ProductMotif";
+import { ProductShot } from "./ProductShot";
 import { StatusBadge } from "./StatusBadge";
 import { Parallax } from "@/components/motion/Interactive";
 import { cn } from "@/lib/cn";
@@ -47,10 +48,24 @@ export function ProductArt({
     >
       <div className="absolute inset-0 hairline-grid opacity-60" aria-hidden />
       <Parallax amount={28} className="absolute -inset-y-[8%] inset-x-0">
-        <div className="h-full w-full transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]">
-          <ProductMotif kind={product.motif} />
+        <div className="h-full w-full transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]">
+          {product.images ? (
+            <ProductShot
+              src={product.images.desktop}
+              alt={`${product.name} — screenshot`}
+              sizes={size === "lg" ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 768px) 34vw, 100vw"}
+            />
+          ) : (
+            <ProductMotif kind={product.motif} />
+          )}
         </div>
       </Parallax>
+      {product.images && showMeta && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10"
+        />
+      )}
       {showMeta && (
         <div className="absolute inset-0 z-10 flex flex-col justify-between p-5 md:p-7">
           <div className="flex items-start justify-between">
@@ -64,7 +79,7 @@ export function ProductArt({
               product={product}
               className={cn(
                 "leading-none",
-                size === "lg" ? "text-[clamp(3.5rem,9vw,8rem)]" : size === "md" ? "text-5xl md:text-6xl" : "text-3xl",
+                size === "lg" ? "text-[clamp(2.98rem,6.66vw,5.76rem)]" : size === "md" ? "text-4xl md:text-5xl" : "text-3xl",
               )}
             />
           </div>

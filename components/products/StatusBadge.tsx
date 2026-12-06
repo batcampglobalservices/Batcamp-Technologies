@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 /** Status is shown by shape as well as label — never colour alone. */
 const dot: Record<ProductStatus, string> = {
   live: "bg-current",
+  "open-source": "bg-current rounded-[1px]",
   "in-development": "bg-current opacity-60",
   venture: "border border-current bg-transparent",
   experiment: "border border-dashed border-current bg-transparent",

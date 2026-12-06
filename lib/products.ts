@@ -7,15 +7,17 @@
  * Status values are deliberately conservative. Update them as products ship.
  */
 
-export type ProductStatus = "live" | "in-development" | "venture" | "experiment";
+export type ProductStatus = "live" | "open-source" | "in-development" | "venture" | "experiment";
 
-export type MotifKind = "network" | "graph" | "steps" | "exchange" | "field";
+export type MotifKind = "network" | "graph" | "steps" | "exchange" | "meter" | "dialogue";
 
 export type WordmarkStyle = "display" | "serif" | "mono" | "wide" | "light";
 
 export interface Product {
   slug: string;
   name: string;
+  /** Previous name, if the product was renamed. */
+  formerly?: string;
   /** One line, shown in lists. */
   tagline: string;
   /** Short category label, e.g. "Marketplace". */
@@ -25,117 +27,158 @@ export interface Product {
   summary: string;
   /** Longer form paragraphs for the product page. */
   description: string[];
-  /** What the product is focused on or exploring. */
+  /** What the product does or focuses on. */
   focus: string[];
-  /** Visual identity within the Batcamp system. */
+  /** Visual identity within the Batcamp system (used when no screenshot exists). */
   motif: MotifKind;
   wordmark: WordmarkStyle;
-  /** Public product URL — only set once one exists. */
+  /** Public product URL. */
   url?: string;
+  /** Screenshots in /public/products. Shown in greyscale, colour on focus. */
+  images?: { desktop: string; mobile: string };
 }
 
 export const statusMeta: Record<ProductStatus, { label: string; description: string; order: number }> = {
   live: {
     label: "Live",
-    description: "Operating products available to users.",
+    description: "Operating products people can use today.",
     order: 0,
+  },
+  "open-source": {
+    label: "Open source",
+    description: "Tools we build in the open for other developers.",
+    order: 1,
   },
   "in-development": {
     label: "In development",
     description: "Products being actively designed and engineered toward launch.",
-    order: 1,
+    order: 2,
   },
   venture: {
     label: "Early-stage venture",
-    description: "Validated ideas we are shaping into businesses.",
-    order: 2,
+    description: "Ideas we are shaping into businesses.",
+    order: 3,
   },
   experiment: {
     label: "Experiment",
     description: "Research and exploration. Some become ventures; most teach us something.",
-    order: 3,
+    order: 4,
   },
 };
+
+const shots = (slug: string) => ({
+  desktop: `/products/${slug}-desktop.webp`,
+  mobile: `/products/${slug}-mobile.webp`,
+});
 
 export const products: Product[] = [
   {
     slug: "nubra",
     name: "Nubra",
-    tagline: "A local services marketplace.",
-    category: "Marketplace",
-    status: "in-development",
+    tagline: "Book trusted local services — with proof.",
+    category: "Local services marketplace",
+    status: "live",
     summary:
-      "Nubra connects people with skilled service providers in their area — making it simpler to find, trust, and hire the people who keep homes and businesses running.",
+      "Nubra connects people with skilled barbers, stylists, repairers and creatives nearby. A deposit is held until both sides confirm the job is done, so every booking runs on proof, not just trust.",
     description: [
-      "Finding a reliable electrician, cleaner, or technician still depends too much on luck and word of mouth. Nubra is a marketplace designed to make local services discoverable and dependable.",
-      "We are building the matching, trust, and booking layers that let skilled providers grow their work while giving customers confidence in who they hire.",
+      "Most local bookings still run on a phone call and goodwill. Nubra gives them structure: reviewed providers, a deposit that is held until both the customer and the provider confirm completion, and a record of every step.",
+      "It is opening first around UNN Campus and Nsukka Town, starting with hair and personal care, repairs and home help, and creative work.",
     ],
-    focus: ["Provider discovery and matching", "Trust and verification", "Booking and job management"],
+    focus: ["Held deposits, released on two-sided completion", "QR check-in and a record of every step", "Reviewed, nearby providers"],
     motif: "network",
     wordmark: "display",
+    url: "https://nubra.com.ng/",
+    images: shots("nubra"),
   },
   {
     slug: "batly",
     name: "Batly",
-    tagline: "A personal intelligence platform.",
-    category: "Personal intelligence",
-    status: "experiment",
+    tagline: "A voice assistant that feels like a real call.",
+    category: "Voice-first AI",
+    status: "live",
     summary:
-      "Batly explores what software could do if it truly understood the context of your life — through persistent memory, connected services, and a personal Life Graph.",
+      "Batly is a voice-first conversational AI platform. Its assistant, MILO, listens continuously, lets you interrupt, remembers what matters, and acts only with your permission.",
     description: [
-      "Most software forgets you the moment you close it. Batly is our exploration of personal intelligence that persists: a system that remembers context, connects the services you already use, and organises it into a personal Life Graph.",
-      "It is an active research effort. We are deliberately exploring the questions of privacy, ownership, and usefulness before anything else.",
+      "Batly is built for natural, real-time conversation. You can speak in everyday English, Nigerian English or Pidgin, cut in mid-sentence, and pick up where you left off.",
+      "Under the hood, a pipeline handles noise suppression, private user-isolated memory, emotional delivery across fifteen states and streamed voice — and MILO asks before doing anything consequential, like drafting an email or checking a calendar.",
     ],
-    focus: ["Persistent personal context", "Connected services", "The Life Graph"],
+    focus: ["Barge-in, hands-free conversation", "Private, persistent memory", "Tools that act only with your OK"],
     motif: "graph",
     wordmark: "serif",
+    url: "https://batly-six.vercel.app/",
+    images: shots("batly"),
   },
   {
     slug: "kaizen",
     name: "Kaizen",
-    tagline: "Operations for bootcamps and training programmes.",
-    category: "Education operations",
-    status: "in-development",
+    tagline: "Bring people together. Leave the busywork behind.",
+    category: "Events & programmes",
+    status: "live",
     summary:
-      "Kaizen is a platform for running bootcamps and training programmes — cohorts, curricula, learners, and progress, managed in one place.",
+      "Kaizen helps organisers run workshops, bootcamps, community events and demo days — registration, tickets, agendas and check-in in one place. Built for organisers across Africa.",
     description: [
-      "Training programmes are often run on spreadsheets, chat groups, and goodwill. Kaizen brings the operational side of a bootcamp into a single, coherent system.",
-      "Named for the practice of continuous improvement, it is designed to help programme teams spend less time administering and more time teaching.",
+      "The people who bring people together spend too much time on spreadsheets and chat groups. Kaizen gives them one home for the details: an event page, registration and tickets, agendas, and check-in on the day.",
+      "It is made for bootcamps, NGOs and communities, and event organisers — less admin, so there is more room for the moment itself.",
     ],
-    focus: ["Cohort and programme management", "Curriculum and learner progress", "Programme operations"],
+    focus: ["Event pages and registration", "Tickets, agendas and check-in", "One workspace for organisers"],
     motif: "steps",
     wordmark: "mono",
+    url: "https://kaizen-os-zeta.vercel.app/",
+    images: shots("kaizen"),
   },
   {
     slug: "borexis",
     name: "Borexis",
-    tagline: "A marketplace for agents and freelancers.",
-    category: "Agent marketplace",
+    formerly: "Bat Agents",
+    tagline: "AI agents people can hire like digital freelancers.",
+    category: "AI agent marketplace",
     status: "venture",
     summary:
-      "Borexis is an early-stage venture exploring a marketplace where AI agents and human freelancers are discovered, engaged, and work side by side.",
+      "Borexis (formerly Bat Agents) is a decentralised marketplace where creators build, own, list and earn from AI agents — and buyers hire them for real digital tasks.",
     description: [
-      "Work is increasingly done by a mix of people and software agents. Borexis explores what a marketplace looks like when both are first-class participants.",
-      "We are shaping the model: how work is scoped, how agents and freelancers are evaluated, and how the two collaborate on a single outcome.",
+      "Creators are building useful AI agents, but most have no simple way to publish them, prove ownership, or get paid when people use them. Borexis turns agents into ownable digital workers.",
+      "Creators register ownership on-chain, list their agents with clear terms, and earn when they are hired. The current build runs on 0G Chain, 0G Storage and 0G Compute.",
     ],
-    focus: ["Agent and freelancer discovery", "Scoping and engagement", "Human–agent collaboration"],
+    focus: ["Create and own agents on-chain", "List, rent and hire agents", "Transparent usage and payments"],
     motif: "exchange",
     wordmark: "wide",
+    url: "https://bat-agents.vercel.app/",
+    images: shots("borexis"),
   },
   {
-    slug: "azynto",
-    name: "Azynto",
-    tagline: "A product in the Batcamp portfolio.",
-    category: "Portfolio",
+    slug: "batmeter",
+    name: "Batmeter",
+    tagline: "Meter AI usage. Enforce credits. Get paid.",
+    category: "Developer tools",
+    status: "open-source",
+    summary:
+      "Batmeter is Batcamp's open-source SDK for AI usage monitoring — metering usage per user, enforcing credits and caps, and giving teams a dashboard for what their AI features actually cost.",
+    description: [
+      "Every product with AI features eventually faces the same questions: who is using what, how much does it cost, and how do we stop runaway spend? Batmeter answers them in a few lines of code.",
+      "It meters AI usage per user, enforces credits and caps, and pairs with a dashboard so teams can see and bill for usage. It is open source, so other builders can use it in their own products.",
+    ],
+    focus: ["Per-user AI usage metering", "Credits, caps and enforcement", "Usage dashboard"],
+    motif: "meter",
+    wordmark: "mono",
+    url: "https://batmeter-dashboard.vercel.app/",
+  },
+  {
+    slug: "lwbat",
+    name: "LWBat",
+    tagline: "An AI language tutor that corrects you like a human would.",
+    category: "AI language learning",
     status: "live",
     summary:
-      "Azynto is an existing product within Batcamp's portfolio. A full profile is being prepared and will be published here.",
+      "LWBat — Learn with Bat — lets you practise Spanish in conversation with an AI tutor that corrects you in real time, strict but kind, then turns your mistakes into quizzes until they stick.",
     description: [
-      "Azynto is part of Batcamp's portfolio of owned products. A detailed profile — what it does and who it serves — will be published on this page soon.",
+      "You learn a language by being corrected. LWBat's tutor proofreads everything you write or say, flags grammar slips and weak vocabulary with interlinear, red-pen style corrections, and explains why.",
+      "Every slip feeds a dynamic quiz generator, so you re-test yourself on your exact mistakes until they are gone.",
     ],
-    focus: ["Full profile coming soon"],
-    motif: "field",
-    wordmark: "light",
+    focus: ["Conversation by text or voice", "Real-time, interlinear corrections", "Quizzes built from your own mistakes"],
+    motif: "dialogue",
+    wordmark: "serif",
+    url: "https://lwbat-tutor-seven.vercel.app/",
+    images: shots("lwbat"),
   },
 ];
 

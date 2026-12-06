@@ -54,7 +54,7 @@ export default function AboutPage() {
           </div>
           <div className="md:col-span-8">
             <ScrollText
-              className="display text-[clamp(1.8rem,3.6vw,3.2rem)] leading-[1.08] tracking-[-0.035em]"
+              className="display text-[clamp(1.53rem,2.66vw,2.3rem)] leading-[1.08] tracking-[-0.035em]"
               text="We are a product-building technology company. We create and operate technology of our own, and we apply the same engineering discipline to the problems businesses bring to us."
             />
             <div className="mt-14 grid gap-8 text-[17px] leading-relaxed text-muted sm:grid-cols-2">
@@ -85,7 +85,7 @@ export default function AboutPage() {
           </div>
           <div className="md:col-span-8">
             <MaskLines
-              className="display text-[clamp(2.2rem,5vw,4.6rem)] leading-[0.98]"
+              className="display text-[clamp(1.87rem,3.7vw,3.31rem)] leading-[0.98]"
               lines={[
                 <span key="a">Technology at its greatest</span>,
                 <span key="b" className="text-muted">
@@ -113,14 +113,14 @@ export default function AboutPage() {
         <div className="grid border-t border-line md:grid-cols-2">
           <Reveal className="border-b border-line py-12 md:border-r md:pr-12">
             <h2 className="eyebrow text-muted">Mission</h2>
-            <p className="display mt-8 text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] tracking-[-0.03em]">
+            <p className="display mt-8 text-[clamp(1.53rem,2.22vw,1.87rem)] leading-[1.1] tracking-[-0.03em]">
               To build meaningful technology — our own products and our clients&rsquo; — that moves ideas forward and
               creates lasting impact.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="border-b border-line py-12 md:pl-12">
             <h2 className="eyebrow text-muted">Long-term vision</h2>
-            <p className="display mt-8 text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] tracking-[-0.03em]">
+            <p className="display mt-8 text-[clamp(1.53rem,2.22vw,1.87rem)] leading-[1.1] tracking-[-0.03em]">
               To become a globally influential technology company that creates meaningful technology and builds{" "}
               <em className="serif">lasting value across generations.</em>
             </p>
@@ -162,7 +162,7 @@ export default function AboutPage() {
             Building products, delivering solutions
           </h2>
           <MaskLines
-            className="display mt-10 max-w-[18ch] text-[clamp(2.4rem,6vw,5.6rem)]"
+            className="display mt-10 max-w-[18ch] text-[clamp(2.04rem,4.44vw,4.03rem)]"
             lines={[
               <span key="a">Each side makes</span>,
               <span key="b">

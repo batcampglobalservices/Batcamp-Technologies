@@ -55,7 +55,7 @@ export function ProductIndex({ items }: { items: Product[] }) {
               <span className="md:col-span-4">
                 <Wordmark
                   product={p}
-                  className="block text-[2.6rem] leading-none transition-transform duration-700 ease-[var(--ease-out-expo)] md:text-[3.4rem] md:group-hover:translate-x-3"
+                  className="block text-[2.2rem] leading-none transition-transform duration-700 ease-[var(--ease-out-expo)] md:text-[2.6rem] md:group-hover:translate-x-3"
                 />
               </span>
               <span className="col-span-2 row-start-2 text-[15px] text-muted md:col-span-4 md:row-start-auto">

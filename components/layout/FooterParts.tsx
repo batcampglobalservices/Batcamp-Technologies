@@ -155,7 +155,7 @@ export function FooterStatement() {
   ];
   return (
     <motion.p
-      className="display max-w-[14ch] text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.95]"
+      className="display max-w-[14ch] text-[clamp(2.21rem,4.44vw,4.03rem)] leading-[0.95]"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}

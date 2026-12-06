@@ -6,6 +6,7 @@ import { Reveal, RevealRule } from "@/components/motion/Reveal";
 import { MaskLines } from "@/components/motion/MaskText";
 import { StatusBadge } from "@/components/products/StatusBadge";
 import { ProductMotif } from "@/components/products/ProductMotif";
+import { ProductShot } from "@/components/products/ProductShot";
 import { Wordmark } from "@/components/products/ProductArt";
 import { ButtonLink } from "@/components/ui/Button";
 import { Magnetic, Spotlight } from "@/components/motion/Interactive";
@@ -57,7 +58,7 @@ export default function VenturesPage() {
       <section aria-labelledby="model-title" className="container-x py-24 md:py-36">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <MaskLines
-            className="display text-[clamp(2.2rem,5vw,4.6rem)]"
+            className="display text-[clamp(1.87rem,3.7vw,3.31rem)]"
             lines={[
               <span key="a" id="model-title">The venture model</span>,
               <span key="b" className="text-muted">
@@ -71,7 +72,7 @@ export default function VenturesPage() {
           {stages.map((s, i) => (
             <li key={s.title} className="border-b border-line md:border-b-0 md:[&:not(:last-child)]:border-r">
               <Reveal delay={i * 0.1} className="flex h-full flex-col py-10 md:px-8 md:first:pl-0">
-                <span className="display text-[5rem] leading-none text-white/15">{s.n}</span>
+                <span className="display text-[3.6rem] leading-none text-white/15">{s.n}</span>
                 <h3 className="mt-8 text-[28px] font-medium tracking-[-0.03em]">{s.title}</h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-muted">{s.body}</p>
                 <p className="mt-auto pt-10 text-[14px] text-white/80">
@@ -104,7 +105,11 @@ export default function VenturesPage() {
                         <Link href={`/products/${p.slug}`} className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden p-6">
                           <Spotlight size={380} intensity={0.1} />
                           <div className="absolute inset-0 opacity-25 transition-all duration-1000 ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:opacity-70" aria-hidden>
-                            <ProductMotif kind={p.motif} />
+                            {p.images ? (
+                              <ProductShot src={p.images.desktop} alt="" sizes="(min-width: 768px) 36vw, 100vw" />
+                            ) : (
+                              <ProductMotif kind={p.motif} />
+                            )}
                           </div>
                           <div className="relative flex items-start justify-between">
                             <span className="eyebrow text-muted">{p.category}</span>
@@ -115,7 +120,7 @@ export default function VenturesPage() {
                             />
                           </div>
                           <div className="relative">
-                            <Wordmark product={p} className="block text-[2.6rem] leading-none" />
+                            <Wordmark product={p} className="block text-[2.2rem] leading-none" />
                             <p className="mt-3 text-[14px] text-white/75">{p.tagline}</p>
                           </div>
                         </Link>
@@ -135,7 +140,7 @@ export default function VenturesPage() {
           <div className="md:col-span-7">
             <p className="eyebrow text-black/50">Venture partnerships</p>
             <MaskLines
-              className="display mt-10 text-[clamp(2.4rem,5.5vw,5rem)]"
+              className="display mt-10 text-[clamp(2.04rem,4.07vw,3.6rem)]"
               lines={[
                 <span key="a" id="partner-title">Build the next</span>,
                 <span key="b">

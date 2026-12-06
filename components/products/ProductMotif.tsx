@@ -159,26 +159,66 @@ function Exchange() {
   );
 }
 
-function Field() {
-  // Azynto — a quiet field of lines, held in tension.
-  const lines = 46;
+function Meter() {
+  // Batmeter — usage bars climbing toward a cap.
+  const count = 22;
+  const rand = rng(5);
+  const bw = 22;
+  const x0 = (W - count * (bw + 8)) / 2;
+  const cap = 190;
   return (
     <g>
-      {Array.from({ length: lines }, (_, i) => {
-        const t = i / (lines - 1);
-        const y = 80 + t * 440;
-        const amp = Math.sin(t * Math.PI) * 70;
+      {Array.from({ length: count }, (_, i) => {
+        const h = r2(60 + rand() * 180 + i * 6);
+        const over = H - 120 - h < cap;
+        const hh = over ? H - 120 - cap : h;
         return (
-          <path
+          <rect
             key={i}
-            d={`M80 ${r2(y)} C 300 ${r2(y - amp)}, 500 ${r2(y + amp)}, 720 ${r2(y)}`}
-            fill="none"
-            stroke="white"
-            strokeOpacity={r2(0.08 + Math.sin(t * Math.PI) * 0.45)}
+            x={x0 + i * (bw + 8)}
+            y={H - 120 - hh}
+            width={bw}
+            height={hh}
+            fill="white"
+            fillOpacity={over ? 0.9 : r2(0.15 + (i / count) * 0.4)}
+            className="motif-rise"
+            style={{ animationDelay: `${i * 0.08}s` }}
           />
         );
       })}
-      <circle cx={400} cy={300} r={5} fill="white" className="motif-pulse" />
+      <line x1={60} x2={W - 60} y1={cap} y2={cap} stroke="white" strokeOpacity={0.7} strokeDasharray="6 6" className="motif-flow" />
+      <line x1={60} x2={W - 60} y1={H - 120} y2={H - 120} stroke="white" strokeOpacity={0.3} />
+    </g>
+  );
+}
+
+function Dialogue() {
+  // LWBat — a conversation, with corrections written between the lines.
+  const rand = rng(9);
+  const rows = Array.from({ length: 7 }, (_, i) => ({
+    y: 110 + i * 62,
+    w: r2(220 + rand() * 300),
+    right: i % 2 === 1,
+  }));
+  return (
+    <g>
+      {rows.map((r, i) => {
+        const x = r.right ? W - 90 - r.w : 90;
+        return (
+          <g key={i} className="motif-pulse" style={{ animationDelay: `${i * 0.5}s`, animationDuration: "6s" }}>
+            <rect x={x} y={r.y} width={r.w} height={14} rx={7} fill="white" fillOpacity={r.right ? 0.85 : 0.25} />
+            {!r.right && (
+              <path
+                d={`M${x + 20} ${r.y + 32} q 30 -10 60 0 t 60 0`}
+                fill="none"
+                stroke="white"
+                strokeOpacity={0.7}
+                strokeWidth={2}
+              />
+            )}
+          </g>
+        );
+      })}
     </g>
   );
 }
@@ -188,7 +228,8 @@ const motifs: Record<MotifKind, () => React.JSX.Element> = {
   graph: Graph,
   steps: Steps,
   exchange: Exchange,
-  field: Field,
+  meter: Meter,
+  dialogue: Dialogue,
 };
 
 export function ProductMotif({ kind, className }: { kind: MotifKind; className?: string }) {

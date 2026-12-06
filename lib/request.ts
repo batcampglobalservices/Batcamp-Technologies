@@ -16,7 +16,7 @@ export function clientIp(req: Request) {
  */
 export function visitorId(req: Request) {
   const day = new Date().toISOString().slice(0, 10);
-  const salt = process.env.ANALYTICS_SALT ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "batcamp";
+  const salt = process.env.ANALYTICS_SALT || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "batcamp";
   return createHash("sha256")
     .update(`${clientIp(req)}|${req.headers.get("user-agent") ?? ""}|${day}|${salt}`)
     .digest("hex")

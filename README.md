@@ -36,8 +36,8 @@ Social links render only when added to `site.socials`.
    | Variable | Notes |
    | --- | --- |
    | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Used only for admin sign-in sessions |
-   | `SUPABASE_SERVICE_ROLE_KEY` | **Server-only secret.** Never prefix with `NEXT_PUBLIC_` |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` (or legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`); used for admin sign-in sessions |
+   | `SUPABASE_SECRET_KEY` | `sb_secret_…` (or legacy `SUPABASE_SERVICE_ROLE_KEY`). **Server-only secret** — never prefix with `NEXT_PUBLIC_` |
    | `ADMIN_EMAILS` | Comma-separated allowlist, e.g. `you@batcamp.tech,ops@batcamp.tech` |
    | `ANALYTICS_SALT` | Random secret, e.g. `openssl rand -hex 32` |
    | `ANALYTICS_TIMEZONE` | Defaults to `Africa/Lagos` |

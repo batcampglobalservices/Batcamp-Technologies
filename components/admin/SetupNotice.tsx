@@ -8,7 +8,7 @@ export function SetupNotice() {
     ["Create your admin user", "Authentication → Users → Add user (email + password). Turn off public sign-ups."],
     [
       "Set environment variables",
-      "NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ADMIN_EMAILS (comma-separated), ANALYTICS_SALT.",
+      "NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, ADMIN_EMAILS (comma-separated), ANALYTICS_SALT.",
     ],
     ["Redeploy", "Then sign in at /admin/login."],
   ];

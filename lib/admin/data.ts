@@ -1,5 +1,6 @@
 import "server-only";
-import { db } from "@/lib/supabase/server";
+import { db as rawDb } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin/auth";
 import type { EnquiryStatus, EnquiryType } from "@/lib/contact";
 
 export const TZ = process.env.ANALYTICS_TIMEZONE || "Africa/Lagos";
@@ -24,6 +25,16 @@ export type Enquiry = {
 export type Daily = { day: string; views: number; visitors: number };
 export type TopRow = { label: string; views: number; visitors: number };
 
+/**
+ * Every admin read goes through here: the session is verified (cached per
+ * request) before the service-role client is handed out. Layout checks alone
+ * aren't enough, because layouts don't re-run on every navigation.
+ */
+async function db() {
+  await requireAdmin();
+  return rawDb();
+}
+
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
 function startOfToday() {
@@ -36,7 +47,7 @@ function startOfToday() {
 }
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
-  const { data, error } = await db().rpc(fn, args);
+  const { data, error } = await (await db()).rpc(fn, args);
   if (error) throw new Error(`${fn}: ${error.message}`);
   return data as T;
 }
@@ -92,7 +103,7 @@ export async function listEnquiries(opts: {
   page?: number;
 }) {
   const page = Math.max(1, opts.page ?? 1);
-  let query = db()
+  let query = (await db())
     .from("enquiries")
     .select("id, created_at, type, status, name, email, company, message, product", { count: "exact" })
     .order("created_at", { ascending: false })
@@ -113,7 +124,7 @@ export async function listEnquiries(opts: {
 }
 
 export async function recentEnquiries(limit = 6) {
-  const { data, error } = await db()
+  const { data, error } = await (await db())
     .from("enquiries")
     .select("id, created_at, type, status, name, email, company, message, product")
     .order("created_at", { ascending: false })
@@ -124,13 +135,13 @@ export async function recentEnquiries(limit = 6) {
 
 export async function getEnquiry(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
-  const { data, error } = await db().from("enquiries").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await (await db()).from("enquiries").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   return data as Enquiry | null;
 }
 
 export async function allEnquiriesForExport(type?: string) {
-  let query = db().from("enquiries").select("*").order("created_at", { ascending: false }).limit(5000);
+  let query = (await db()).from("enquiries").select("*").order("created_at", { ascending: false }).limit(5000);
   if (type) query = query.eq("type", type);
   const { data, error } = await query;
   if (error) throw new Error(error.message);
